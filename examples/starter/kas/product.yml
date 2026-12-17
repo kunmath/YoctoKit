@@ -15,7 +15,7 @@ repos:
   yoctokit:
     url: https://github.com/kunmath/YoctoKit.git
     branch: main
-    commit: 2b8929da605507b9481bcb3df8298f2bbfc9560b
+    commit: ef4e0c673170d9daa48e18baecf9bb8e758a902b
     path: sources/yoctokit
     layers:
       meta-yoctokit:

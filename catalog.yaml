@@ -57,7 +57,7 @@ machines:
     license_flags: []
     notes: QEMU AArch64 virt machine from OE-Core.
     support_tier: verified
-    verified_commit: "d46157b69cbc30e1c41efbd335e85d038f983a30"
+    verified_commit: "ef4e0c673170d9daa48e18baecf9bb8e758a902b"
     verified_date: "2026-12-15"
     verified_evidence:
       command: "./scripts/validate.sh --full (kas-container KAS_IMAGE_VERSION=5.5)"
@@ -72,7 +72,7 @@ machines:
     license_flags: []
     notes: QEMU x86-64 machine from OE-Core; the only target for the rauc-qemux86-64 reference profile.
     support_tier: verified
-    verified_commit: "d46157b69cbc30e1c41efbd335e85d038f983a30"
+    verified_commit: "ef4e0c673170d9daa48e18baecf9bb8e758a902b"
     verified_date: "2026-12-15"
     verified_evidence:
       command: "./scripts/validate.sh --full (kas-container KAS_IMAGE_VERSION=5.5)"
