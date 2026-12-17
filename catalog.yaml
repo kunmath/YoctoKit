@@ -1,0 +1,339 @@
+# YoctoKit machine-readable inventory of machines, layers, features and modes.
+# Every machine/layer/feature entry maps 1:1 to a file under kas/.
+
+baseline:
+  yocto_release: wrynose
+  bitbake_branch: "2.18"
+  kas_image_version: "5.5"
+  kas_schema: 23
+  series_branch: main
+  canonical_url: "https://github.com/kunmath/YoctoKit.git"
+
+builtins:
+  spdx:
+    description: >-
+      SPDX 3.0 SBOMs are produced by default through OE-Core create-spdx
+      (inherited by the poky-derived distro configuration).
+    provider: openembedded-core create-spdx
+    knobs:
+      - SPDX_INCLUDE_SOURCES
+      - SPDX_INCLUDE_COMPILED_SOURCES
+      - SPDX_INCLUDE_VEX
+      - SPDX_PRETTY
+  dhcp:
+    description: >-
+      Wired interfaces use DHCP through the OE-Core systemd-conf
+      80-wired.network unit; QEMU slirp boots pass QB_CMDLINE_IP_SLIRP so the
+      kernel does not configure a static address.
+    provider: openembedded-core systemd-conf (80-wired.network)
+    knobs:
+      - QB_CMDLINE_IP_SLIRP
+
+build_modes:
+  prod:
+    default: true
+    selector: "YOCTOKIT_DEV=0 (default)"
+    build_dir: build/
+    artifacts: >-
+      Standard image and bundle names (IMAGE_LINK_NAME without suffix).
+  dev:
+    default: false
+    selector: "command-time --dev flag or YOCTOKIT_DEV=1"
+    build_dir: build-dev/
+    artifacts: >-
+      Images and RAUC bundles carry a -dev suffix so they never collide with
+      production artifacts.
+    notes: >-
+      Dev mode adds debug-tweaks style conveniences and package-management
+      (unless ro-rootfs is enabled) and may use UNOFFICIAL development keys
+      from scripts/gen-dev-keys.sh.
+
+machines:
+  qemuarm64:
+    kas_file: kas/machines/qemuarm64.yml
+    machine: qemuarm64
+    extra_layers: []
+    qemu_boot: true
+    license_flags: []
+    notes: QEMU AArch64 virt machine from OE-Core.
+    support_tier: verified
+    verified_commit: "d46157b69cbc30e1c41efbd335e85d038f983a30"
+    verified_date: "2026-12-15"
+    verified_evidence:
+      command: "./scripts/validate.sh --full (kas-container KAS_IMAGE_VERSION=5.5)"
+      profiles:
+        - "ssh + ro-rootfs prod build: persistent --data-disk host-key persistence and stateless 30s timeout fallback, systemd PID 1, systemd-networkd DHCP via 80-wired.network without kernel ip="
+        - "rauc-qemuarm64 + ssh + ro-rootfs (--dev): U-Boot scratch .wic boot, /dev/vda{1,2,3,4} layout, writable /boot/uboot/uboot.env in both slots, untrusted bundle rejection, Slot B install + rauc-mark-good (BOOT_B_LEFT=3), cold-reboot BOOT_ORDER=B A, simulated failed-boot fallback to Slot A"
+  qemux86-64:
+    kas_file: kas/machines/qemux86-64.yml
+    machine: qemux86-64
+    extra_layers: []
+    qemu_boot: true
+    license_flags: []
+    notes: QEMU x86-64 machine from OE-Core; the only target for the rauc-qemux86-64 reference profile.
+    support_tier: verified
+    verified_commit: "d46157b69cbc30e1c41efbd335e85d038f983a30"
+    verified_date: "2026-12-15"
+    verified_evidence:
+      command: "./scripts/validate.sh --full (kas-container KAS_IMAGE_VERSION=5.5)"
+      profiles:
+        - "base + ssh: headless prod boot, systemd PID 1, systemd-networkd DHCP via 80-wired.network without kernel ip="
+        - "rauc-qemux86-64 + ssh + ro-rootfs (--dev): OVMF+GRUB-EFI scratch .wic boot, /dev/vda{1,2,3,4} layout, writable /boot/efi/EFI/BOOT/grubenv in both slots, untrusted bundle rejection, Slot B install + rauc-mark-good, cold-reboot grubenv persistence, simulated failed-boot fallback to Slot A, authorized_keys/yoctokit-rauc-grub.cfg/signing-key checksum regressions, plus prod do_image_qa/do_bundle UNOFFICIAL-DEV rejection"
+  genericx86-64:
+    kas_file: kas/machines/genericx86-64.yml
+    machine: genericx86-64
+    extra_layers:
+      - meta-yocto-bsp
+    qemu_boot: false
+    license_flags: []
+    notes: Generic x86-64 hardware reference BSP from meta-yocto-bsp.
+    support_tier: reference
+    verified_commit: null
+    verified_date: null
+    verified_evidence: null
+  raspberrypi4-64:
+    kas_file: kas/machines/raspberrypi4-64.yml
+    machine: raspberrypi4-64
+    extra_layers:
+      - meta-raspberrypi
+    qemu_boot: false
+    license_flags:
+      - synaptics-killswitch
+    notes: >-
+      Raspberry Pi 4 (64-bit). Wi-Fi/Bluetooth firmware requires accepting
+      LICENSE_FLAGS_ACCEPTED synaptics-killswitch.
+    support_tier: reference
+    verified_commit: null
+    verified_date: null
+    verified_evidence: null
+  raspberrypi5:
+    kas_file: kas/machines/raspberrypi5.yml
+    machine: raspberrypi5
+    extra_layers:
+      - meta-raspberrypi
+    qemu_boot: false
+    license_flags:
+      - synaptics-killswitch
+    notes: >-
+      Raspberry Pi 5. Wi-Fi/Bluetooth firmware requires accepting
+      LICENSE_FLAGS_ACCEPTED synaptics-killswitch.
+    support_tier: reference
+    verified_commit: null
+    verified_date: null
+    verified_evidence: null
+
+layers:
+  meta-yocto-bsp:
+    kas_file: kas/layers/meta-yocto-bsp.yml
+    repo: meta-yocto
+    layer_deps:
+      - core
+  meta-oe:
+    kas_file: kas/layers/meta-oe.yml
+    repo: meta-openembedded
+    layer_deps:
+      - core
+  meta-python:
+    kas_file: kas/layers/meta-python.yml
+    repo: meta-openembedded
+    layer_deps:
+      - core
+      - meta-oe
+  meta-networking:
+    kas_file: kas/layers/meta-networking.yml
+    repo: meta-openembedded
+    layer_deps:
+      - core
+      - meta-oe
+      - meta-python
+  meta-filesystems:
+    kas_file: kas/layers/meta-filesystems.yml
+    repo: meta-openembedded
+    layer_deps:
+      - core
+      - meta-oe
+      - meta-python
+      - meta-networking
+  meta-raspberrypi:
+    kas_file: kas/layers/meta-raspberrypi.yml
+    repo: meta-raspberrypi
+    layer_deps:
+      - core
+  meta-rauc:
+    kas_file: kas/layers/meta-rauc.yml
+    repo: meta-rauc
+    layer_deps:
+      - core
+  meta-virtualization:
+    kas_file: kas/layers/meta-virtualization.yml
+    repo: meta-virtualization
+    layer_deps:
+      - core
+      - meta-oe
+      - meta-python
+      - meta-networking
+      - meta-filesystems
+
+features:
+  ssh:
+    kas_file: kas/features/ssh.yml
+    bitbake_token: ssh
+    layer_deps: []
+    knobs:
+      - YOCTOKIT_SSH_AUTHORIZED_KEYS
+    conflicts: []
+    distro_side_effects: []
+    persistence: >-
+      YOCTOKIT_SSH_AUTHORIZED_KEYS is installed into
+      ${ROOT_HOME}/.ssh/authorized_keys inside the image. With ro-rootfs, only
+      SSH host keys persist under ${YOCTOKIT_DATA_MOUNT}/ssh, bind-mounted
+      onto /run/ssh by yoctokit-data-mount.
+    notes: OpenSSH server with key-based login.
+  networking:
+    kas_file: kas/features/networking.yml
+    bitbake_token: networking
+    layer_deps: []
+    knobs: []
+    conflicts: []
+    distro_side_effects: []
+    persistence: none
+    notes: Additional networking tooling and Wi-Fi defaults on top of built-in DHCP.
+  ro-rootfs:
+    kas_file: kas/features/ro-rootfs.yml
+    bitbake_token: ro-rootfs
+    layer_deps: []
+    knobs:
+      - YOCTOKIT_DATA_LABEL
+      - YOCTOKIT_DATA_MOUNT
+    conflicts:
+      - >-
+        package-management: a read-only rootfs cannot carry a writable package
+        database, so dev mode omits package-management when ro-rootfs is set.
+    distro_side_effects: []
+    persistence: Writable state is redirected to the /data partition.
+    notes: Read-only root filesystem with a persistent /data mount.
+  containers:
+    kas_file: kas/features/containers.yml
+    bitbake_token: containers
+    layer_deps:
+      - meta-virtualization
+      - meta-oe
+      - meta-python
+      - meta-networking
+      - meta-filesystems
+    knobs:
+      - YOCTOKIT_CONTAINER_PROFILE
+      - CONTAINER_PROFILE
+    conflicts: []
+    distro_side_effects:
+      - DISTRO_FEATURES virtualization (meta-virtualization)
+    persistence: Container storage should live under /data when ro-rootfs is enabled.
+    notes: Podman container engine (CONTAINER_PROFILE = "podman").
+  cve:
+    kas_file: kas/features/cve.yml
+    bitbake_token: cve
+    layer_deps: []
+    knobs:
+      - SPDX_INCLUDE_VEX
+      - SPDX_INCLUDE_COMPILED_SOURCES
+    conflicts: []
+    distro_side_effects: []
+    persistence: none
+    notes: >-
+      Adds the sbom-cve-check image class. Its NVD/cvelist update recipes
+      default to AUTOREV, so CVE databases fetch the latest upstream data and
+      builds are not bit-for-bit reproducible unless SRCREV is pinned.
+  weston:
+    kas_file: kas/features/weston.yml
+    bitbake_token: weston
+    layer_deps: []
+    knobs: []
+    conflicts: []
+    distro_side_effects:
+      - >-
+        Appends pam to DISTRO_FEATURES distro-wide (required by weston under
+        systemd), which changes sstate signatures for many recipes.
+    persistence: none
+    notes: Weston Wayland compositor.
+  rauc:
+    kas_file: kas/features/rauc.yml
+    bitbake_token: rauc
+    layer_deps:
+      - meta-rauc
+    knobs:
+      - YOCTOKIT_RAUC_KEYRING
+      - YOCTOKIT_RAUC_KEYRING_MANAGED
+      - RAUC_KEY_FILE
+      - RAUC_CERT_FILE
+      - RAUC_KEYRING_FILE
+      - YOCTOKIT_RAUC_CUSTOM_BOARD
+    conflicts: []
+    distro_side_effects:
+      - DISTRO_FEATURES rauc
+    persistence: RAUC status data is stored on /data.
+    notes: >-
+      Generic RAUC integration; production builds require a non-UNOFFICIAL
+      signing CA, dev builds may use scripts/gen-dev-keys.sh keys.
+      YOCTOKIT_RAUC_KEYRING is the managed keyring path; set
+      YOCTOKIT_RAUC_KEYRING_MANAGED = "0" when managing RAUC_KEYRING_FILE
+      directly in your own rauc-conf.bbappend.
+  rauc-qemux86-64:
+    kas_file: kas/features/rauc-qemux86-64.yml
+    bitbake_token: rauc-qemux86-64
+    layer_deps:
+      - meta-rauc
+    knobs:
+      - YOCTOKIT_RAUC_KEYRING
+      - YOCTOKIT_RAUC_KEYRING_MANAGED
+      - RAUC_KEY_FILE
+      - RAUC_CERT_FILE
+      - RAUC_KEYRING_FILE
+      - YOCTOKIT_RAUC_COMPATIBLE
+      - YOCTOKIT_RAUC_WKS
+      - YOCTOKIT_RAUC_GRUB_CFG
+    conflicts:
+      - Only valid with MACHINE = "qemux86-64".
+      - Mutually exclusive with rauc-qemuarm64.
+    distro_side_effects:
+      - DISTRO_FEATURES rauc
+    persistence: A/B slot state and /data survive RAUC updates.
+    notes: >-
+      GRUB EFI A/B layout for qemux86-64 (EFI_PROVIDER = "grub-efi",
+      QB_DRIVE_TYPE = "/dev/vd") with signed bundles.
+  rauc-qemuarm64:
+    kas_file: kas/features/rauc-qemuarm64.yml
+    bitbake_token: rauc-qemuarm64
+    layer_deps:
+      - meta-rauc
+    knobs:
+      - YOCTOKIT_RAUC_KEYRING
+      - YOCTOKIT_RAUC_KEYRING_MANAGED
+      - RAUC_KEY_FILE
+      - RAUC_CERT_FILE
+      - RAUC_KEYRING_FILE
+      - YOCTOKIT_RAUC_COMPATIBLE
+      - YOCTOKIT_RAUC_WKS
+      - QB_DEFAULT_BIOS
+      - QB_DRIVE_TYPE
+    conflicts:
+      - Only valid with MACHINE = "qemuarm64".
+      - Mutually exclusive with rauc-qemux86-64.
+    distro_side_effects:
+      - DISTRO_FEATURES rauc
+    persistence: A/B slot state and /data survive RAUC updates.
+    notes: >-
+      U-Boot A/B layout for qemuarm64 (QB_DEFAULT_BIOS = "u-boot.bin",
+      QB_DRIVE_TYPE = "/dev/vd",
+      boot.scr slot selection, uboot.env on the vfat partition) with signed
+      bundles.
+
+resources:
+  disk:
+    first_build_gb: 90
+    incremental_build_gb: 10
+    notes: Downloads and sstate are shared under ${XDG_CACHE_HOME:-~/.cache}/yoctokit.
+  build_time:
+    first_cold_build: 1-4 hours on an 8-16 core host
+    sstate_warm_incremental_build: 5-20 minutes
+  memory:
+    recommended_gb: 16

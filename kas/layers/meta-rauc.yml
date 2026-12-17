@@ -1,0 +1,9 @@
+header:
+  version: 23
+  includes:
+    - kas/repos/meta-rauc.yml
+
+repos:
+  meta-rauc:
+    layers:
+      .:

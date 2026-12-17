@@ -1,0 +1,30 @@
+meta-yoctokit
+=============
+
+Distribution layer for the YoctoKit project. It provides the "yoctokit"
+distro, the yoctokit-image class, a minimal reference image, and
+configuration sanity checks for the YoctoKit feature fragments.
+
+Dependencies
+------------
+
+  URI: https://git.openembedded.org/openembedded-core
+  layers: core
+  branch: wrynose
+
+Optional dynamic layers: meta-raspberrypi, meta-rauc, meta-virtualization.
+
+Maintainer
+----------
+
+Kunal Mathur <kunmath@users.noreply.github.com>
+
+Submitting patches
+------------------
+
+Send pull requests through the project repository:
+
+  https://github.com/kunmath/YoctoKit
+
+Alternatively, email patches generated with "git format-patch" to the
+maintainer address above, prefixing the subject with "[meta-yoctokit]".

@@ -1,0 +1,12 @@
+[Unit]
+Description=YoctoKit persistent data partition
+Before=local-fs.target
+
+[Mount]
+What=/dev/disk/by-label/@DATA_LABEL@
+Where=@DATA_MOUNT@
+Type=ext4
+@MOUNT_OPTIONS@
+
+[Install]
+WantedBy=local-fs.target

@@ -1,0 +1,8 @@
+header:
+  version: 23
+  includes:
+    - kas/features/rauc.yml
+
+local_conf_header:
+  30-yoctokit-feature-rauc-qemuarm64: |
+    YOCTOKIT_FEATURES += "rauc-qemuarm64"

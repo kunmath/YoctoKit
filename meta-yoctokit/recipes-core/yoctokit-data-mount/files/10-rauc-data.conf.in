@@ -1,0 +1,3 @@
+[Unit]
+Requires=@MOUNT_UNIT@
+After=@MOUNT_UNIT@ yoctokit-data-init.service

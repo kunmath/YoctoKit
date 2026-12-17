@@ -1,0 +1,8 @@
+header:
+  version: 23
+  includes:
+    - kas/layers/meta-virtualization.yml
+
+local_conf_header:
+  30-yoctokit-feature-containers: |
+    YOCTOKIT_FEATURES += "containers"

@@ -1,0 +1,6 @@
+header:
+  version: 23
+  includes:
+    - kas/layers/meta-raspberrypi.yml
+
+machine: raspberrypi4-64

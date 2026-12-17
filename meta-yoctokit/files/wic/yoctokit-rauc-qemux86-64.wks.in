@@ -1,0 +1,7 @@
+# RAUC A/B reference layout for qemux86-64 (virtio disk vda).
+part /boot/efi --source bootimg_efi --sourceparams="loader=grub-efi" --ondisk vda --label efi --active --align 1024 --no-fstab-update
+part / --source rootfs --ondisk vda --fstype=ext4 --label rootfsA --align 1024 --no-fstab-update
+part --source rootfs --ondisk vda --fstype=ext4 --label rootfsB --align 1024 --no-fstab-update
+part --ondisk vda --fstype=ext4 --label ${YOCTOKIT_DATA_LABEL} --fixed-size 256M --align 1024 --no-fstab-update
+
+bootloader --ptable gpt --configfile=${YOCTOKIT_RAUC_GRUB_CFG}

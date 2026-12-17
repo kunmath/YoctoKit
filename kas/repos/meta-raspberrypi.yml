@@ -1,0 +1,10 @@
+header:
+  version: 23
+
+repos:
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: wrynose
+    commit: 919588393f41b48cb6c5d832aa35e58a19b6762d
+    path: sources/meta-raspberrypi
+    layers: {}

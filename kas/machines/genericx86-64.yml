@@ -1,0 +1,6 @@
+header:
+  version: 23
+  includes:
+    - kas/layers/meta-yocto-bsp.yml
+
+machine: genericx86-64

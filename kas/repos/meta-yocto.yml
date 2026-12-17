@@ -1,0 +1,10 @@
+header:
+  version: 23
+
+repos:
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    commit: 7c25b11156553145fa6b241a2d4f65d94438f804
+    path: sources/meta-yocto
+    layers: {}

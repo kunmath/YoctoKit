@@ -1,0 +1,24 @@
+header:
+  version: 23
+  includes:
+    - repo: yoctokit
+      file: kas/base.yml
+    - repo: yoctokit
+      file: kas/machines/qemuarm64.yml
+    - repo: yoctokit
+      file: kas/features/ssh.yml
+
+distro: starter
+target: starter-image
+
+repos:
+  yoctokit:
+    url: https://github.com/kunmath/YoctoKit.git
+    branch: main
+    commit: 2b8929da605507b9481bcb3df8298f2bbfc9560b
+    path: sources/yoctokit
+    layers:
+      meta-yoctokit:
+  starter:
+    layers:
+      meta-starter:

@@ -1,0 +1,13 @@
+header:
+  version: 23
+  includes:
+    - kas/repos/meta-virtualization.yml
+    - kas/layers/meta-oe.yml
+    - kas/layers/meta-python.yml
+    - kas/layers/meta-networking.yml
+    - kas/layers/meta-filesystems.yml
+
+repos:
+  meta-virtualization:
+    layers:
+      .:

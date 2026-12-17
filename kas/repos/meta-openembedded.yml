@@ -1,0 +1,10 @@
+header:
+  version: 23
+
+repos:
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    commit: f28a144aa0a0ae05ca2ee91e1aef6aa05f6a12db
+    path: sources/meta-openembedded
+    layers: {}

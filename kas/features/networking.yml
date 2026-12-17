@@ -1,0 +1,6 @@
+header:
+  version: 23
+
+local_conf_header:
+  30-yoctokit-feature-networking: |
+    YOCTOKIT_FEATURES += "networking"

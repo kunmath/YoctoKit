@@ -1,0 +1,9 @@
+header:
+  version: 23
+  includes:
+    - kas/repos/meta-openembedded.yml
+
+repos:
+  meta-openembedded:
+    layers:
+      meta-oe:

@@ -1,0 +1,10 @@
+header:
+  version: 23
+  includes:
+    - kas/layers/meta-oe.yml
+    - kas/layers/meta-python.yml
+
+repos:
+  meta-openembedded:
+    layers:
+      meta-networking:

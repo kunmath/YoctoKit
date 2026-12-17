@@ -1,0 +1,14 @@
+[Unit]
+Description=Prepare YoctoKit persistent data directories
+DefaultDependencies=no
+Wants=@MOUNT_UNIT@
+After=@MOUNT_UNIT@
+Before=sshdgenkeys.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=@LIBEXECDIR@/yoctokit-data-init @DATA_MOUNT@
+
+[Install]
+WantedBy=multi-user.target

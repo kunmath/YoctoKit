@@ -1,0 +1,7 @@
+sources/
+build/
+build-dev/
+keys/
+.yoctokit/
+__pycache__/
+*.pyc

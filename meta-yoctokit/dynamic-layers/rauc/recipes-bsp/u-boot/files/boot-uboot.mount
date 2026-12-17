@@ -1,0 +1,14 @@
+[Unit]
+Description=U-Boot partition (RAUC uboot.env)
+DefaultDependencies=no
+Conflicts=umount.target
+Before=local-fs.target umount.target
+
+[Mount]
+What=/dev/disk/by-label/uboot
+Where=/boot/uboot
+Type=vfat
+Options=rw,sync
+
+[Install]
+WantedBy=local-fs.target

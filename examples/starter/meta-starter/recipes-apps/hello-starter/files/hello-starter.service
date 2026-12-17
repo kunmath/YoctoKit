@@ -1,0 +1,9 @@
+[Unit]
+Description=Starter hello service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hello-starter
+
+[Install]
+WantedBy=multi-user.target

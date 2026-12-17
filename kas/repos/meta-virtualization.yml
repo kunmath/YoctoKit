@@ -1,0 +1,10 @@
+header:
+  version: 23
+
+repos:
+  meta-virtualization:
+    url: https://git.yoctoproject.org/meta-virtualization
+    branch: wrynose
+    commit: f27e2594ab43f4e596eb8e287e7e446ef4064810
+    path: sources/meta-virtualization
+    layers: {}
