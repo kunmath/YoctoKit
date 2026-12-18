@@ -5,6 +5,6 @@ repos:
   openembedded-core:
     url: https://git.openembedded.org/openembedded-core
     branch: wrynose
-    commit: 0f03c732a0a2d0506b41b1abe60b3f368b2300dc
+    commit: 005751ae88bc419529d88956863050e51c0d4336
     path: sources/openembedded-core
     layers: {}

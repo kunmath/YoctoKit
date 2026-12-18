@@ -64,5 +64,9 @@ with the `yoctokit-qemu-test` skill.
 
 ## 5. Commit
 
-One pin bump per commit, with the old and new SHA and a short upstream
-changelog summary in the message. Do not mix pin bumps with feature changes.
+List each old and new SHA and a short upstream changelog in the message. Do not
+mix pin bumps with feature changes.
+
+Pin bumps that only edit `kas/repos/*.yml` share one commit. A bump that also
+changes a recipe in this repo (`.bb`, `.bbappend`, `.inc`, or recipe class) is
+its own commit, including those recipe changes.
