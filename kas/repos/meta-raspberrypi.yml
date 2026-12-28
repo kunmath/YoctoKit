@@ -5,6 +5,6 @@ repos:
   meta-raspberrypi:
     url: https://git.yoctoproject.org/meta-raspberrypi
     branch: wrynose
-    commit: 25e4ee679a9800159682406da582e947e1516f60
+    commit: e1c517aca7ad40524a055094720911147be93ebc
     path: sources/meta-raspberrypi
     layers: {}

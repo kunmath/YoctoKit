@@ -5,6 +5,6 @@ repos:
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
     branch: wrynose
-    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
+    commit: bb4179b4cd0fb7ad7774db3c3cf3e1faac2ce915
     path: sources/meta-openembedded
     layers: {}
